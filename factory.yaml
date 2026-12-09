@@ -1,0 +1,37 @@
+# ===== Deployment: 대시보드 Pod를 실행하고 유지 =====
+apiVersion: apps/v1          # Deployment를 만들 때 사용하는 API 버전
+kind: Deployment             # 만들 것의 종류
+metadata:
+  name: factory              # Deployment 이름
+spec:
+  replicas: 1                # Pod 1개를 유지
+  selector:
+    matchLabels:
+      app: factory           # app: factory 이름표가 붙은 Pod를 관리
+  template:                  # 여기부터 만들 Pod의 내용
+    metadata:
+      labels:
+        app: factory         # Pod에 붙이는 이름표 (위의 matchLabels와 같아야 함)
+    spec:
+      containers:
+        - name: factory      # 컨테이너 이름
+          # 실행할 이미지의 ECR 주소 (맨 앞은 4-3에서 숫자 12자리로 변경)
+          image: 137604529564.dkr.ecr.ap-northeast-2.amazonaws.com/eks-lab-factory:v1
+          ports:
+            - containerPort: 8000   # 프로그램이 사용하는 포트
+          resources:
+            requests:        # Pod에 필요한 최소 자원
+              cpu: 100m      # CPU 0.1개
+              memory: 128Mi  # 메모리 128Mi
+---                          # 한 파일 안에서 내용을 나누는 표시
+# ===== Service: Pod가 바뀌어도 같은 이름으로 접속 =====
+apiVersion: v1               # Service를 만들 때 사용하는 API 버전
+kind: Service                # 만들 것의 종류
+metadata:
+  name: factory              # 접속할 때 사용하는 이름 (http://factory)
+spec:
+  selector:
+    app: factory             # app: factory 이름표가 붙은 Pod로 연결
+  ports:
+    - port: 80               # Service가 받는 포트
+      targetPort: 8000       # Pod로 전달하는 포트
