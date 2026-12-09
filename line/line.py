@@ -4,7 +4,7 @@ import json, os, random, signal, socket, sys, time
 from urllib.request import Request, urlopen
 
 # 이 라인의 버전 (v2에서는 "v2")
-VERSION = "v4
+VERSION = "v4"
 # 검사 로봇이 있는지 (v2에서는 True)
 INSPECT = True         # 검사 로봇 있음
 
