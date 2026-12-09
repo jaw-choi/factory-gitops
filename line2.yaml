@@ -16,7 +16,7 @@ spec:
       containers:
         - name: line         # 컨테이너 이름
           # 실행할 이미지의 ECR 주소 (맨 앞은 4-3에서 숫자 12자리로 변경)
-          image: 137604529564.dkr.ecr.ap-northeast-2.amazonaws.com/eks-lab-line:v3
+          image: 137604529564.dkr.ecr.ap-northeast-2.amazonaws.com/eks-lab-line:v4
           env:               # 프로그램에 전달하는 값 (docker run의 -e와 같음)
             - name: LINE_NAME
               value: line2   # [라인 이름 ④] 화면에 나오는 이름
