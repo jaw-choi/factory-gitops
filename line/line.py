@@ -4,9 +4,9 @@ import json, os, random, signal, socket, sys, time
 from urllib.request import Request, urlopen
 
 # 이 라인의 버전 (v2에서는 "v2")
-VERSION = "v1"
+VERSION = "v3"
 # 검사 로봇이 있는지 (v2에서는 True)
-INSPECT = False        # 검사 로봇 없음
+INSPECT = True         # 검사 로봇 있음
 
 # 환경 변수에서 라인 이름을 읽음. 없으면 line1
 # 그래서 이미지 하나로 line1, line2, line3을 모두 만들 수 있음
